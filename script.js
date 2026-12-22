@@ -38,16 +38,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const namespace = 'venta-casa-san-mateo-soacha-14';
     const key = 'visitas';
-    const baseInicial = 153;
+    const baseInicial = 154;
+    const host = 'https://' + 'abacus.jasoncameron.dev/';
     const yaContado = sessionStorage.getItem('visita_casa_14');
 
     const accion = yaContado ? 'get' : 'hit';
-    const apiUrl = `https://jasoncameron.dev{accion}/${namespace}/${key}`;
+    const apiUrl = host + accion + '/' + namespace + '/' + key;
 
     fetch(apiUrl)
         .then(res => {
             if (res.status === 404 && accion === 'get') {
-                return fetch(`https://jasoncameron.dev{namespace}/${key}`).then(r => r.json());
+                return fetch(host + 'hit/' + namespace + '/' + key).then(r => r.json());
             }
             if (!res.ok) throw new Error('Error de red');
             return res.json();
@@ -63,8 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         })
         .catch(() => {
-            // Si Brave o AdBlock bloquean la API externa, suma localmente para este visitante
-            let localTotal = Number(localStorage.getItem('ultimo_conteo_visitas')) || 154;
+            let localTotal = Number(localStorage.getItem('ultimo_conteo_visitas')) || 155;
             if (!yaContado) {
                 localTotal += 1;
                 localStorage.setItem('ultimo_conteo_visitas', localTotal);
