@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const yaContado = sessionStorage.getItem('visita_casa_14');
 
     const accion = yaContado ? 'get' : 'hit';
-    const url = 'https://jasoncameron.dev' + accion + '/' + namespace + '/' + key;
+    const url = 'https://abacus.' + 'jasoncameron.dev/' + accion + '/' + namespace + '/' + key;
 
     fetch(url)
         .then(res => {
@@ -40,7 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .then(data => {
             if (data && typeof data.value === 'number') {
-                // Suma 153 de base para continuar desde tu conteo actual
                 const total = data.value + 153;
                 countElement.textContent = total.toLocaleString('es-CO');
                 localStorage.setItem('ultimo_conteo_visitas', total);
@@ -56,6 +55,5 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function closeLightbox() {
-    const lightbox = document.getElementById('lightbox');
-    lightbox.classList.remove('open');
+    document.getElementById('lightbox').classList.remove('open');
 }
