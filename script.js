@@ -13,7 +13,6 @@ function showFloor(floorId, button) {
 
 // 2. LIGHTBOX Y CONTADOR DE VISITAS
 document.addEventListener('DOMContentLoaded', () => {
-    // Lightbox para ampliar fotos
     const galleryImages = document.querySelectorAll('.gallery-grid img');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
@@ -25,37 +24,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. CONTADOR DE VISITAS EN VERCEL
+    // 3. CONTADOR DE VISITAS GLOBAL EN VERCEL
     const countElement = document.getElementById('visitor-count');
-    const namespace = 'casa-san-mateo-soacha-14';
+    const namespace = 'venta-casa-san-mateo-soacha-14';
     const key = 'visitas';
-    
-    const yaContado = sessionStorage.getItem('visita_registrada');
-    const endpoint = yaContado 
-        ? `https://counterapi.dev{namespace}/${key}`
-        : `https://counterapi.dev{namespace}/${key}/up`;
+    const yaContado = sessionStorage.getItem('visita_casa_14');
 
-    fetch(endpoint)
-        .then(response => {
-            if (!response.ok) throw new Error('Error de red');
-            return response.json();
+    const accion = yaContado ? 'get' : 'hit';
+    const url = 'https://jasoncameron.dev' + accion + '/' + namespace + '/' + key;
+
+    fetch(url)
+        .then(res => {
+            if (!res.ok) throw new Error('Error en la API');
+            return res.json();
         })
         .then(data => {
-            if (data && typeof data.count === 'number') {
-                const total = data.count + 150;
+            if (data && typeof data.value === 'number') {
+                // Suma 153 de base para continuar desde tu conteo actual
+                const total = data.value + 153;
                 countElement.textContent = total.toLocaleString('es-CO');
                 localStorage.setItem('ultimo_conteo_visitas', total);
-                sessionStorage.setItem('visita_registrada', 'true');
+                sessionStorage.setItem('visita_casa_14', 'true');
             } else {
-                throw new Error('Respuesta inválida');
+                throw new Error('Dato inválido');
             }
         })
         .catch(() => {
-            const guardado = localStorage.getItem('ultimo_conteo_visitas') || '153';
+            const guardado = localStorage.getItem('ultimo_conteo_visitas') || '154';
             countElement.textContent = guardado;
         });
 });
 
 function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
+    const lightbox = document.getElementById('lightbox');
+    lightbox.classList.remove('open');
 }
